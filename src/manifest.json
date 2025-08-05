@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Parallel View",
+  "version": "1.0",
+  "description": "YouTubeで平行法トレーニングを行うための拡張機能",
+  "permissions": [
+      "activeTab"
+  ],
+  "host_permissions": [
+      "https://www.youtube.com/*"
+  ],
+  "content_scripts": [
+      {
+          "matches": ["https://www.youtube.com/*"],
+          "js": ["content.js"]
+      }
+  ]
+}

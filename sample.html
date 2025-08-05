@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slidable Images Layout</title>
+    <style>
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .image-container {
+            position: relative;
+            width: 600px;
+            height: 200px;
+            overflow: hidden;
+            border: 1px solid #ccc;
+        }
+
+        .center-axis {
+            position: absolute;
+            width: 4px;
+            height: 100%;
+            background-color: red;
+            top: 0;
+            transition: left 0.3s ease;
+            z-index: 10;
+        }
+
+        .image {
+            position: absolute;
+            width: 50%;
+            height: auto;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .image-left {
+            left: 0%;
+            transform: translateX(0%); /* 0%が通常の位置。 100%で完全右より、-100%で完全左より（消える）*/
+        }
+
+        .image-right {
+            right: 0%;
+            transform: translateX(0%); /* 0%が通常の位置。 -100%で完全左より、100%で完全右より（消える）*/
+        }
+
+        .slider {
+            width: 100%;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div>
+            <div class="image-container">
+                <div class="center-axis" id="centerAxis"></div>
+                <img src="https://placehold.jp/300x200.png" alt="Left image" class="image image-left" id="leftImage">
+                <img src="https://placehold.jp/300x200.png" alt="Right image" class="image image-right" id="rightImage">
+            </div>
+            <input type="range" min="0" max="100" value="50" class="slider" id="slider">
+        </div>
+    </div>
+
+    <script>
+        const slider = document.getElementById('slider');
+        const centerAxis = document.getElementById('centerAxis');
+        const leftImage = document.getElementById('leftImage');
+        const rightImage = document.getElementById('rightImage');
+        const imageContainer = document.querySelector('.image-container');
+
+        var value = slider.value;
+        const containerWidth = imageContainer.offsetWidth;
+        const newPosition = (value / 100) * containerWidth;
+
+        centerAxis.style.left = `${newPosition}px`;
+
+        slider.addEventListener('input', function () {
+            const value = this.value;
+            const containerWidth = imageContainer.offsetWidth;
+            const newPosition = (value / 100) * containerWidth;
+
+            centerAxis.style.left = `${newPosition}px`;
+
+            const leftShift = (value - 50 ) * 2;
+            const rightShift = (value - 50) * 2;
+
+            leftImage.style.transform = `translateX(${leftShift}%)`;
+            rightImage.style.transform = `translateX(${rightShift}%)`;
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Slider</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f0f0f0;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .image-container {
+      display: flex;
+      position: relative;
+      width: 600px;
+      height: 400px;
+    }
+
+    .image-container img {
+      width: 50%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slider {
+      position: absolute;
+      width: 4px;
+      background-color: red;
+      height: 100%;
+      z-index: 2;
+    }
+
+    #slider-bar {
+      width: 100%;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="image-container">
+      <img src="https://placehold.jp/300x200.png" alt="Left Image" id="left-image">
+      <div class="slider" id="slider"></div>
+      <img src="https://placehold.jp/300x200.png" alt="Right Image" id="right-image">
+    </div>
+    <input type="range" id="slider-bar" min="0" max="100" value="50">
+  </div>
+
+  <script>
+    const sliderBar = document.getElementById('slider-bar');
+    const slider = document.getElementById('slider');
+    const leftImage = document.getElementById('left-image');
+    const rightImage = document.getElementById('right-image');
+
+    sliderBar.addEventListener('input', (e) => {
+      const sliderValue = e.target.value;
+      const containerWidth = slider.parentElement.offsetWidth;
+      const newSliderPosition = (containerWidth * sliderValue) / 100;
+
+      slider.style.left = newSliderPosition + 'px';
+      leftImage.style.clip = `rect(0, ${newSliderPosition}px, 400px, 0)`;
+      rightImage.style.clip = `rect(0, 600px, 400px, ${newSliderPosition}px)`;
+    });
+  </script>
+</body>
+
+</html>
+√
